@@ -13,7 +13,7 @@ fake_db: list[dict] = [
     }
 ]
 
-
+        
 @router.get("/", response_model=list[TaskResponse], summary="Get all tasks")
 def get_tasks(
     is_done: bool | None = Query(default=None, description="Filter by completion status"),
@@ -47,4 +47,4 @@ def delete_task(task_id: int):
         if task["id"] == task_id:
             fake_db.pop(index)
             return
-    raise HTTPException(status_code=404, detail="Task not found")
+    raise HTTPException(status_code=404, detail="Task not found") 

@@ -41,10 +41,10 @@ def create_task(task: TaskCreate):
     return new_task
 
 
-# @router.delete("/{task_id}", status_code=204, summary="Delete a task")
-# # def delete_task(task_id: int):
-# #     for index, task in enumerate(fake_db):
-# #         if task["id"] == task_id:
-# #             fake_db.pop(index)
-# #             return
-# #     raise HTTPException(status_code=404, detail="Task not found") 
+@router.delete("/{task_id}", status_code=204, summary="Delete a task")
+def delete_task(task_id: int):
+    for index, task in enumerate(fake_db):
+        if task["id"] == task_id:
+            fake_db.pop(index)
+            return
+    raise HTTPException(status_code=404, detail="Task not found") 
